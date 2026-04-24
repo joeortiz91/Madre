@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import ProductGrid from '../../components/react/ProductGrid.jsx';
+import { products } from '../../data/products.js';
+---
+
+<Layout title="Línea Gluten Free">
+    <div class="bg-stone-50 py-16 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <h1 class="text-4xl font-bold text-stone-900 mb-4">Línea Gluten Free</h1>
+            <p class="text-stone-600 max-w-2xl font-light leading-relaxed">Harina de almendras, coco y arroz. Deliciosos postres libres de gluten.</p>
+        </div>
+    </div>
+    <ProductGrid client:load products={products} initialLine="Gluten Free" hideFilters={true} />
+</Layout>

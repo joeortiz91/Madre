@@ -1,0 +1,46 @@
+---
+import '../styles/global.css';
+import HeaderNav from '../components/react/HeaderNav';
+import Footer from '../components/Footer.astro';
+import WhatsAppChat from '../components/react/WhatsAppChat';
+
+interface Props {
+	title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="description" content="Pastelería Madre - Repostería elegante y natural en Cali." />
+		<meta name="viewport" content="width=device-width" />
+		<link rel="icon" type="image/" href="/public/favicon.ico.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+		<meta name="generator" content={Astro.generator} />
+		<title>{title} | Madre Pastelería</title>
+	</head>
+	<body class="min-h-screen flex flex-col bg-white pb-14 relative">
+		<HeaderNav client:load />
+		<main class="flex-grow">
+			<slot />
+		</main>
+		<Footer />
+		<WhatsAppChat client:idle />
+		
+		<!-- Sticky Bottom Banner -->
+		<div class="fixed bottom-0 inset-x-0 w-full bg-[#6d645b] text-amber-50 text-center pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] z-[45]">
+			<div class="text-[10px] md:text-sm font-medium tracking-[0.1em] uppercase flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-4">
+				<div class="flex items-center gap-2">
+					<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="flex-shrink-0"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+					<span>Realiza tus pedidos con</span>
+				</div>
+				<strong class="font-bold text-amber-300">3 días de anticipación</strong>
+			</div>
+		</div>
+	</body>
+</html>
