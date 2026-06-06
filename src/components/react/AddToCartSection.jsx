@@ -65,23 +65,23 @@ export default function AddToCartSection({ product }) {
 
     return (
         <div className="mt-8 space-y-8">
-            <div className="text-3xl font-light text-stone-900 mb-6">
+            <div className="text-3xl font-light text-[#343E2C] mb-6">
                 {formatter.format(finalPrice)}
             </div>
 
             <div>
-                <h4 className="text-sm font-semibold text-stone-800 mb-3 uppercase tracking-wider">Tipo de Preparación</h4>
+                <h4 className="text-sm font-semibold text-[#343E2C] mb-3 uppercase tracking-wider">Tipo de Preparación</h4>
                 <div className="flex gap-4">
                     <button 
                         onClick={() => setSelectedLine('Default')}
-                        className={`flex-1 py-3 text-sm font-medium rounded border transition ${!isIntegral ? 'border-amber-700 bg-amber-50 text-amber-900' : 'border-gray-200 text-stone-600 hover:border-gray-300'}`}
+                        className={`flex-1 py-3 text-sm font-medium rounded border transition ${!isIntegral ? 'border-[#F1849A] bg-[#F9D0D7]/20 text-[#e07389]' : 'border-gray-200 text-[#343E2C]/70 hover:border-gray-300'}`}
                     >
                         Especializada
                     </button>
                     {product.lines.includes('Integral') && (
                         <button 
                             onClick={() => setSelectedLine('Integral')}
-                            className={`flex-1 py-3 text-sm font-medium rounded border transition ${isIntegral ? 'border-amber-700 bg-amber-50 text-amber-900' : 'border-gray-200 text-stone-600 hover:border-gray-300'}`}
+                            className={`flex-1 py-3 text-sm font-medium rounded border transition ${isIntegral ? 'border-[#F1849A] bg-[#F9D0D7]/20 text-[#e07389]' : 'border-gray-200 text-[#343E2C]/70 hover:border-gray-300'}`}
                         >
                             Línea Integral
                         </button>
@@ -91,13 +91,13 @@ export default function AddToCartSection({ product }) {
 
             {!isIntegral && (
                 <div>
-                    <h4 className="text-sm font-semibold text-stone-800 mb-3 uppercase tracking-wider">Línea (Combina por $10.000 c/u)</h4>
+                    <h4 className="text-sm font-semibold text-[#343E2C] mb-3 uppercase tracking-wider">Línea (Combina por $10.000 c/u)</h4>
                     <div className="flex flex-wrap gap-2">
                         {product.lines.filter(l => l !== 'Integral').map(line => (
                             <button
                                 key={line}
                                 onClick={() => handleSubLineToggle(line)}
-                                className={`px-4 py-2 text-sm rounded-full transition-colors border ${subLines.includes(line) ? 'bg-stone-800 text-white border-stone-800' : 'bg-transparent text-stone-600 border-gray-200 hover:border-gray-400'}`}
+                                className={`px-4 py-2 text-sm rounded-full transition-colors border ${subLines.includes(line) ? 'bg-stone-800 text-white border-stone-800' : 'bg-transparent text-[#343E2C]/70 border-gray-200 hover:border-gray-400'}`}
                             >
                                 {line}
                             </button>
@@ -107,13 +107,13 @@ export default function AddToCartSection({ product }) {
             )}
 
             <div>
-                <h4 className="text-sm font-semibold text-stone-800 mb-3 uppercase tracking-wider">Tamaño</h4>
+                <h4 className="text-sm font-semibold text-[#343E2C] mb-3 uppercase tracking-wider">Tamaño</h4>
                 <div className="flex flex-col sm:flex-row gap-3">
                     {availableSizes.map(size => (
                         <button
                             key={size.name}
                             onClick={() => setSelectedSize(size.name)}
-                            className={`flex-1 py-3 text-sm rounded border transition-colors ${selectedSize === size.name ? 'bg-stone-800 text-white border-stone-800' : 'bg-transparent text-stone-600 border-gray-200 hover:border-stone-400'}`}
+                            className={`flex-1 py-3 text-sm rounded border transition-colors ${selectedSize === size.name ? 'bg-stone-800 text-white border-stone-800' : 'bg-transparent text-[#343E2C]/70 border-gray-200 hover:border-stone-400'}`}
                         >
                             {size.name}
                         </button>
@@ -123,18 +123,18 @@ export default function AddToCartSection({ product }) {
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
                 <div className="flex items-center border border-gray-300 rounded w-full sm:w-32 justify-between sm:justify-start">
-                    <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-12 sm:w-10 h-12 sm:h-10 flex items-center justify-center text-stone-600 hover:bg-gray-100 transition">-</button>
+                    <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-12 sm:w-10 h-12 sm:h-10 flex items-center justify-center text-[#343E2C]/70 hover:bg-gray-100 transition">-</button>
                     <span className="flex-1 text-center font-medium">{qty}</span>
-                    <button onClick={() => setQty(qty + 1)} className="w-12 sm:w-10 h-12 sm:h-10 flex items-center justify-center text-stone-600 hover:bg-gray-100 transition">+</button>
+                    <button onClick={() => setQty(qty + 1)} className="w-12 sm:w-10 h-12 sm:h-10 flex items-center justify-center text-[#343E2C]/70 hover:bg-gray-100 transition">+</button>
                 </div>
                 <button 
                     onClick={handleAddToCart}
-                    className="flex-1 bg-amber-700 hover:bg-amber-800 text-white py-4 rounded font-medium tracking-wide uppercase transition shadow-lg shadow-amber-700/30"
+                    className="flex-1 bg-[#F1849A] hover:bg-[#e07389] text-white py-4 rounded font-medium tracking-wide uppercase transition shadow-lg shadow-[#F1849A]/30"
                 >
                     Añadir al carrito
                 </button>
             </div>
-            <p className="text-xs text-amber-700 font-medium bg-amber-50 p-3 rounded text-center">
+            <p className="text-xs text-[#F1849A] font-medium bg-[#F9D0D7]/20 p-3 rounded text-center">
                 (Realiza tus pedidos con 3 días de anticipación)
             </p>
         </div>

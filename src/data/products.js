@@ -24,12 +24,12 @@ const category2Pricing = {
 };
 
 const imagePlaceholders = [
-    "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80",
-    "https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=800&q=80",
-    "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800&q=80",
-    "https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?w=800&q=80",
-    "https://images.unsplash.com/photo-1519869325930-281384150729?w=800&q=80",
-    "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?w=800&q=80"
+    "/images/producto-01.jpeg",
+    "/images/producto-02.jpeg",
+    "/images/producto-03.jpeg",
+    "/images/producto-04.jpeg",
+    "/images/producto-05.jpeg",
+    "/images/producto-06.jpeg",
 ];
 
 export const products = [

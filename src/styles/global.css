@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand: #d4a373;
-  --color-brand-light: #faedcd;
-  --color-brand-dark: #b8860b;
+  --color-brand: #F1849A;
+  --color-brand-light: #F9D0D7;
+  --color-brand-dark: #e07389;
 }
 
 html {
@@ -13,5 +13,5 @@ html {
 body {
   font-family: 'Inter', sans-serif;
   background-color: #ffffff;
-  color: #1f2937;
+  color: #343E2C;
 }

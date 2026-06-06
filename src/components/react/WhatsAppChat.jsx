@@ -29,7 +29,7 @@ export default function WhatsAppChat() {
                     </div>
                     
                     <div className="p-4 bg-[#E5DDD5] h-40 flex flex-col justify-start pt-6">
-                        <div className="bg-white p-3 rounded-lg rounded-tl-none shadow-sm text-sm text-stone-700 max-w-[85%] relative">
+                        <div className="bg-white p-3 rounded-lg rounded-tl-none shadow-sm text-sm text-[#343E2C]/80 max-w-[85%] relative">
                             ¡Hola! 👋 <br/>¿En qué te podemos ayudar hoy? 🍰
                             <span className="absolute -left-2 top-0 w-0 h-0 border-t-8 border-t-white border-l-8 border-l-transparent"></span>
                         </div>
