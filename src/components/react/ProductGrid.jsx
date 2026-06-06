@@ -117,7 +117,7 @@ function ProductCard({ product }) {
             {isPopoverOpen && (
                 <div
                     ref={popoverRef}
-                    className="absolute left-0 right-0 top-full mt-2 bg-white border border-stone-200 rounded-xl shadow-xl p-4 z-50"
+                    className="absolute left-0 right-0 top-full mt-2 bg-white border border-stone-200 rounded-xl shadow-xl p-4 z-50 max-h-[80vh] overflow-y-auto"
                 >
                     <div>
                         <p className="text-xs font-semibold text-[#343E2C] mb-2 uppercase tracking-wider">Tipo</p>
@@ -170,7 +170,7 @@ function ProductCard({ product }) {
                     </div>
 
                     <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center border border-stone-200 rounded">
+                        <div className="flex items-center border border-stone-200 rounded-lg">
                             <button onClick={() => setQty(Math.max(1, qty - 1))} className="w-8 h-8 flex items-center justify-center text-[#343E2C]/70 hover:bg-stone-50 transition">-</button>
                             <span className="w-8 text-center text-sm font-medium text-[#343E2C]">{qty}</span>
                             <button onClick={() => setQty(qty + 1)} className="w-8 h-8 flex items-center justify-center text-[#343E2C]/70 hover:bg-stone-50 transition">+</button>

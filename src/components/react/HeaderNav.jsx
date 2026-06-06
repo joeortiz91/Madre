@@ -54,7 +54,7 @@ export default function HeaderNav() {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-all duration-300 ${
+      className={`sticky top-0 z-40 transition-[height,background-color,backdrop-filter,box-shadow,border-color] duration-300 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-xl border-b border-stone-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] h-16'
           : 'bg-white/70 backdrop-blur-md border-transparent h-20'
@@ -86,7 +86,7 @@ export default function HeaderNav() {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-10 text-sm font-medium tracking-wide uppercase text-stone-500 absolute left-1/2 -translate-x-1/2">
+        <nav className="hidden md:flex items-center gap-10 text-sm font-semibold tracking-wide text-stone-500 absolute left-1/2 -translate-x-1/2">
           <a href="/" className={navLinkClass}>
             Inicio
           </a>
@@ -106,7 +106,7 @@ export default function HeaderNav() {
             {dropdownOpen && (
               <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white rounded-lg shadow-lg border border-stone-100 py-2 z-50">
                 <a
-                  href="/catalogo"
+                  href="/tienda"
                   onClick={() => setDropdownOpen(false)}
                   className="block px-4 py-2 text-sm normal-case text-stone-600 hover:text-[#F1849A] hover:bg-stone-50 transition-colors"
                 >
@@ -177,7 +177,7 @@ export default function HeaderNav() {
           menuOpen ? 'max-h-[500px]' : 'max-h-0'
         }`}
       >
-        <nav className="flex flex-col py-2 px-6 gap-1 bg-white/95 backdrop-blur-xl border-t border-stone-100 text-sm font-medium tracking-wide uppercase">
+        <nav className="flex flex-col py-2 px-6 gap-1 bg-white/95 backdrop-blur-xl border-t border-stone-100 text-sm font-semibold tracking-wide uppercase">
           <a
             href="/"
             onClick={closeMobileMenu}
@@ -186,7 +186,7 @@ export default function HeaderNav() {
             Inicio
           </a>
           <a
-            href="/catalogo"
+            href="/tienda"
             onClick={closeMobileMenu}
             className="hover:text-[#F1849A] transition py-4 border-b border-stone-100 flex items-center"
           >
