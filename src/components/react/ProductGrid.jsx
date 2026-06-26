@@ -65,7 +65,7 @@ function ProductCard({ product, index }) {
     return (
         <div
             ref={cardRef}
-            className="group relative opacity-0 animate-fade-up"
+            className={`group relative opacity-0 animate-fade-up ${isPopoverOpen ? 'z-30' : 'z-0'}`}
             style={{ animationDelay: `${index * 60}ms`, animationFillMode: 'forwards' }}
         >
             <div className="relative overflow-hidden rounded-2xl bg-stone-100 aspect-square mb-4 shadow-sm group-hover:shadow-xl transition-all duration-500 ease-out group-hover:-translate-y-1">
@@ -122,7 +122,7 @@ function ProductCard({ product, index }) {
             {isPopoverOpen && (
                 <div
                     ref={popoverRef}
-                    className="absolute left-0 right-0 top-full mt-3 bg-white border border-stone-100 rounded-2xl shadow-2xl p-5 z-50 animate-popover-in"
+                    className="absolute left-0 right-0 top-0 bg-white border border-stone-100 rounded-2xl shadow-2xl p-5 z-50 animate-popover-in"
                 >
                     <p className="text-sm font-semibold text-[#31470b] mb-4 truncate">{product.name}</p>
 
