@@ -5,20 +5,21 @@ import ProductCarousel from '../components/react/ProductCarousel';
 ---
 
 <Layout title="Inicio">
-    <section class="relative h-[85vh] flex items-center justify-center overflow-hidden bg-stone-950">
+    <!-- HERO SECTION -->
+    <section class="relative h-[90vh] flex items-center justify-center overflow-hidden bg-stone-950">
         <div class="absolute inset-0 z-0">
             <img 
                 src="/images/hero.jpeg" 
-                alt="Pastelería Hero" 
+                alt="Pastelería Madre" 
                 class="w-full h-full object-cover animate-image-pan origin-center opacity-90"
             />
-            <div class="absolute inset-0 bg-gradient-to-b from-stone-900/70 via-stone-900/50 to-stone-900/90"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-stone-900/70 via-stone-900/40 to-stone-900/95"></div>
             
-            <!-- Animated Ambient Lights (Aurora effect) -->
+            <!-- Aurora lights -->
             <div class="absolute -top-[20%] -left-[10%] w-[60%] h-[60%] bg-amber-500/40 blur-[100px] rounded-full animate-aurora-1 mix-blend-lighten pointer-events-none"></div>
             <div class="absolute top-[30%] -right-[10%] w-[50%] h-[70%] bg-orange-500/30 blur-[90px] rounded-full animate-aurora-2 mix-blend-lighten pointer-events-none"></div>
             
-            <!-- Subtle floating dust particles -->
+            <!-- Floating particles -->
             <div class="absolute inset-0 overflow-hidden pointer-events-none mix-blend-screen">
                 <div class="absolute top-[20%] left-[15%] w-2 h-2 bg-amber-100/80 rounded-full blur-[1px] animate-float-1"></div>
                 <div class="absolute top-[60%] left-[25%] w-3 h-3 bg-amber-200/70 rounded-full blur-[1px] animate-float-2"></div>
@@ -31,37 +32,86 @@ import ProductCarousel from '../components/react/ProductCarousel';
         </div>
         
         <div class="relative z-10 text-center px-6 max-w-3xl mx-auto text-white">
-            <span class="block text-sm uppercase tracking-[0.3em] mb-4 text-[#F9D0D7]/80">Amor y Tradición</span>
-            <h1 class="text-6xl md:text-8xl font-light mb-6">Sabores que <br/><span class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#F1849A] to-[#F9D0D7]">nutren el alma</span></h1>
-            <p class="text-lg text-gray-100 mb-10 font-light max-w-xl mx-auto">
-                Especialistas en repostería vegana, libre de gluten y sin azúcar añadida. 
-                Disfruta de lo dulce sin remordimientos.
+            <span class="inline-block text-xs md:text-sm uppercase tracking-[0.4em] mb-6 text-[#F9D0D7]/90 border border-[#F9D0D7]/20 rounded-full px-6 py-2 backdrop-blur-sm">
+                Amor y Tradición
+            </span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-light mb-8 leading-[1.05]">
+                Sabores que <br/>
+                <span class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#F1849A] via-[#F9D0D7] to-[#F1849A] animate-gradient-shift">
+                    nutren el alma
+                </span>
+            </h1>
+            <p class="text-base md:text-lg text-gray-100/90 mb-10 font-light max-w-xl mx-auto leading-relaxed">
+                Repostería vegana, libre de gluten y sin azúcar añadida. El placer de lo dulce sin remordimientos.
             </p>
-            <div class="flex flex-col items-center gap-8">
-                <a href="/tienda" class="inline-block bg-white text-[#343E2C] px-10 py-4 font-semibold tracking-wider rounded-lg hover:bg-[#F1849A] hover:text-white transition-colors duration-300">
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="/tienda" class="group inline-flex items-center gap-2 bg-white text-[#31470b] px-8 py-4 font-semibold tracking-wider rounded-xl hover:bg-[#F1849A] hover:text-white transition-all duration-300 hover:shadow-xl hover:shadow-[#F1849A]/30 hover:-translate-y-0.5">
                     VER CATÁLOGO
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
                 </a>
-                
-                <div class="flex items-center gap-6">
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#F9D0D7] transition-colors" aria-label="Facebook">
-                        <svg fill="currentColor" viewBox="0 0 24 24" class="w-7 h-7"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-                    </a>
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#F9D0D7] transition-colors" aria-label="Instagram">
-                        <svg fill="currentColor" viewBox="0 0 24 24" class="w-7 h-7"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-                    </a>
-                    <a href="#" target="_blank" rel="noopener noreferrer" class="text-white hover:text-[#F9D0D7] transition-colors" aria-label="TikTok">
-                        <svg fill="currentColor" viewBox="0 0 24 24" class="w-7 h-7"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.04-.1z"/></svg>
-                    </a>
+                <a href="#nuestra-filosofia" class="inline-flex items-center gap-2 text-white/70 hover:text-white px-6 py-4 font-medium text-sm tracking-wider transition-colors">
+                    Conocer más
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+                </a>
+            </div>
+            
+            <!-- Social Icons -->
+            <div class="flex items-center justify-center gap-5 mt-12">
+                <a href="#" class="text-white/50 hover:text-white transition-colors p-2" aria-label="Facebook">
+                    <svg fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                </a>
+                <a href="#" class="text-white/50 hover:text-white transition-colors p-2" aria-label="Instagram">
+                    <svg fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <a href="#" class="text-white/50 hover:text-white transition-colors p-2" aria-label="TikTok">
+                    <svg fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.04-.1z"/></svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 animate-bounce-slow">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-white/40">Scroll</span>
+            <div class="w-5 h-8 rounded-full border-2 border-white/20 flex items-start justify-center p-1">
+                <div class="w-1.5 h-1.5 rounded-full bg-white/60 animate-scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="relative bg-white border-b border-stone-100" id="stats-section">
+        <div class="max-w-7xl mx-auto px-6 py-14 md:py-20">
+            <div class="text-center mb-12">
+                <span class="text-xs tracking-[0.3em] text-[#F1849A] uppercase font-bold mb-4 block">Números que hablan</span>
+                <h2 class="text-2xl md:text-3xl font-light text-[#31470b]">
+                    Calidad que se <span class="font-serif italic font-medium text-[#e07389]">siente</span>
+                </h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-10">
+                <div class="group bg-stone-50 hover:bg-white rounded-2xl p-6 md:p-8 text-center border border-stone-100 hover:border-[#F1849A]/20 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <span class="stat-number text-4xl md:text-5xl font-bold text-[#31470b] mb-3 group-hover:text-[#F1849A] transition-colors" data-target="30" data-suffix="+">0+</span>
+                    <p class="text-sm text-[#31470b]/50 font-medium">Sabores únicos</p>
+                </div>
+                <div class="group bg-stone-50 hover:bg-white rounded-2xl p-6 md:p-8 text-center border border-stone-100 hover:border-[#F1849A]/20 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <span class="stat-number text-4xl md:text-5xl font-bold text-[#31470b] mb-3 group-hover:text-[#F1849A] transition-colors" data-target="3">0</span>
+                    <p class="text-sm text-[#31470b]/50 font-medium">Líneas especializadas</p>
+                </div>
+                <div class="group bg-stone-50 hover:bg-white rounded-2xl p-6 md:p-8 text-center border border-stone-100 hover:border-[#F1849A]/20 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <span class="stat-number text-4xl md:text-5xl font-bold text-[#31470b] mb-3 group-hover:text-[#F1849A] transition-colors" data-target="100" data-suffix="%">0%</span>
+                    <p class="text-sm text-[#31470b]/50 font-medium">Ingredientes naturales</p>
+                </div>
+                <div class="group bg-stone-50 hover:bg-white rounded-2xl p-6 md:p-8 text-center border border-stone-100 hover:border-[#F1849A]/20 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                    <span class="stat-number text-4xl md:text-5xl font-bold text-[#31470b] mb-3 group-hover:text-[#F1849A] transition-colors" data-target="3">0</span>
+                    <p class="text-sm text-[#31470b]/50 font-medium">Tamaños disponibles</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- NUESTRA ESENCIA: HISTORIA Y LÍNEAS -->
-    <section class="w-full flex flex-col lg:flex-row min-h-[85vh] border-b border-stone-200 relative">
+    <!-- NUESTRA FILOSOFÍA + ACCORDION -->
+    <section id="nuestra-filosofia" class="scroll-reveal w-full flex flex-col lg:flex-row min-h-[80vh] border-b border-stone-200 relative">
         <!-- Brand Story Area -->
-        <div class="flex-1 flex flex-col justify-center px-6 py-16 md:px-10 md:py-24 lg:p-32 xl:p-40 relative overflow-hidden">
-            <!-- Background image for philosophy section -->
+        <div class="flex-1 flex flex-col justify-center px-6 py-16 md:px-10 md:py-24 lg:p-28 xl:p-36 relative overflow-hidden">
             <div class="absolute inset-0 z-0">
                 <img 
                     src="/images/filosofia.jpeg" 
@@ -69,77 +119,82 @@ import ProductCarousel from '../components/react/ProductCarousel';
                     class="w-full h-full object-cover"
                     aria-hidden="true"
                 />
-                <div class="absolute inset-0 bg-stone-50/92 backdrop-blur-[2px]"></div>
+                <div class="absolute inset-0 bg-stone-50/93 backdrop-blur-[3px]"></div>
             </div>
-            <!-- Subtle decorative glow -->
             <div class="absolute -top-40 -left-40 w-[500px] h-[500px] bg-amber-900/5 rounded-full blur-[80px] pointer-events-none z-[1]"></div>
             
             <div class="relative z-10">
                 <span class="inline-block text-xs tracking-[0.4em] text-[#F1849A] uppercase mb-8 font-bold border-b border-[#F1849A]/30 pb-2">Nuestra Filosofía</span>
-                <h2 class="text-4xl md:text-6xl lg:text-7xl font-light text-[#343E2C] leading-[1.1] mb-10">
+                <h2 class="text-4xl md:text-6xl lg:text-7xl font-light text-[#31470b] leading-[1.1] mb-10">
                     El alma de <br/><span class="font-serif italic font-medium text-[#e07389]">Madre</span>
                 </h2>
-                <div class="space-y-6 text-[#343E2C]/70 text-lg md:text-xl font-light leading-relaxed max-w-2xl">
+                <div class="space-y-6 text-[#31470b]/70 text-base md:text-lg font-light leading-relaxed max-w-xl">
                     <p>
-                        Nacimos de la pasión por los sabores honestos y la necesidad de cuidar a quienes amamos. Creemos que la repostería no es solo un postre, es un acto de amor puro y celebración.
+                        Nacimos de la pasión por los sabores honestos y la necesidad de cuidar a quienes amamos. La repostería es más que un postre: es un acto de amor y celebración.
                     </p>
                     <p>
-                        Por eso dividimos nuestra vocación en dos caminos que se encuentran en el mismo destino: tu bienestar y tu deleite. No utilizamos atajos; cada ingrediente es seleccionado por su origen y pureza.
+                        Por eso creamos líneas que se encuentran en el mismo destino: tu bienestar y tu deleite. Cada ingrediente es seleccionado por su origen y pureza.
                     </p>
                 </div>
                 
-                <div class="mt-16 flex items-center gap-6">
+                <div class="mt-14 flex items-center gap-6">
                     <div class="h-[1px] w-16 bg-[#F1849A]/50"></div>
-                    <span class="text-xs font-semibold tracking-widest uppercase text-[#343E2C]/60">Conoce nuestras líneas</span>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-[#31470b]/60">Conoce nuestras líneas</span>
                 </div>
             </div>
         </div>
 
-        <!-- The Two Categories -->
-        <div class="flex-1 flex flex-col md:flex-row min-h-[60vh] md:min-h-0">
-            <!-- Por mi madre -->
-            <div class="group relative flex-1 hover:flex-[1.5] transition-all duration-[500ms] ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden h-[50vh] lg:h-auto cursor-pointer border-b md:border-b-0 md:border-r border-stone-800/20">
-                <img src="/images/por-mi-madre.jpeg" alt="Por mi madre - Pasteles clásicos artesanales" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0" />
-                <div class="absolute inset-0 bg-stone-900/50 group-hover:bg-stone-900/30 transition-colors duration-[500ms]"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-stone-900 via-stone-900/20 to-transparent opacity-90"></div>
+        <!-- Accordion Lines -->
+        <div class="flex-1 flex flex-col min-h-[60vh] md:min-h-0">
+            <!-- Vegana -->
+            <div class="group relative flex-1 hover:flex-[2.2] transition-all duration-600 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden border-b border-stone-800/20">
+                <img src="/images/vegana.jpeg" alt="Línea Vegana" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0" />
+                <div class="absolute inset-0 bg-gradient-to-r from-stone-900/85 via-stone-900/40 to-transparent group-hover:from-stone-900/70 transition-colors duration-500"></div>
                 
-                <div class="absolute inset-x-0 bottom-0 p-6 md:p-10 lg:p-14 flex flex-col justify-end transition-transform duration-[500ms] group-hover:-translate-y-4">
-                    <span class="text-[#F1849A]/90 text-[10px] tracking-[0.3em] uppercase font-bold mb-4 opacity-80 group-hover:opacity-100 transition-opacity">Línea Clásica</span>
-                    <h3 class="text-3xl md:text-5xl font-bold text-white mb-4">Por mi madre</h3>
-                    
-                    <div class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-[500ms] ease-[cubic-bezier(0.25,1,0.5,1)]">
-                        <div class="overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-[500ms] delay-100">
-                            <p class="text-stone-200 font-light text-base md:text-lg mb-8 leading-relaxed mt-2 pr-4">
-                                Un homenaje a la tradición. Recetas de casa, mantequilla pura y el sabor inconfundible de los recuerdos familiares.
+                <div class="relative h-full flex flex-col justify-end p-6 md:p-10 lg:p-14 group">
+                    <span class="text-[#F1849A]/90 text-[10px] tracking-[0.3em] uppercase font-bold mb-2 block">Línea Vegana</span>
+                    <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">Vegana</h3>
+                    <div class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500">
+                        <div class="overflow-hidden">
+                            <p class="text-stone-200/90 font-light text-sm md:text-base leading-relaxed max-w-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                                Sin huevo ni lácteos. Elaborados con ingredientes 100% vegetales, endulzados de forma natural y con el mismo sabor que los pasteles tradicionales.
                             </p>
-                            <a href="/categoria/por-mi-madre" class="inline-flex items-center gap-3 text-[#F9D0D7] font-semibold uppercase tracking-widest text-xs hover:text-white transition-colors group/btn">
-                                Explorar Colección 
-                                <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 transform group-hover/btn:translate-x-2 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-                            </a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Amor de madre -->
-            <div class="group relative flex-1 hover:flex-[1.5] transition-all duration-[500ms] ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden h-[50vh] lg:h-auto cursor-pointer">
-                <img src="/images/amor-de-madre.jpeg" alt="Amor de madre - Repostería saludable" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0" />
-                <div class="absolute inset-0 bg-stone-900/50 group-hover:bg-stone-900/30 transition-colors duration-[500ms]"></div>
-                <div class="absolute inset-0 bg-gradient-to-t from-stone-900 via-stone-900/20 to-transparent opacity-90"></div>
+            <!-- Gluten Free -->
+            <div class="group relative flex-1 hover:flex-[2.2] transition-all duration-600 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden border-b border-stone-800/20">
+                <img src="/images/gluten-free.jpeg" alt="Línea Gluten Free" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0" />
+                <div class="absolute inset-0 bg-gradient-to-r from-stone-900/85 via-stone-900/40 to-transparent group-hover:from-stone-900/70 transition-colors duration-500"></div>
                 
-                <div class="absolute inset-x-0 bottom-0 p-6 md:p-10 lg:p-14 flex flex-col justify-end transition-transform duration-[500ms] group-hover:-translate-y-4">
-                    <span class="text-[#F1849A]/90 text-[10px] tracking-[0.3em] uppercase font-bold mb-4 opacity-80 group-hover:opacity-100 transition-opacity">Línea Saludable</span>
-                    <h3 class="text-3xl md:text-5xl font-bold text-white mb-4">Amor de madre</h3>
-                    
-                    <div class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-[500ms] ease-[cubic-bezier(0.25,1,0.5,1)]">
-                        <div class="overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-[500ms] delay-100">
-                            <p class="text-stone-200 font-light text-base md:text-lg mb-8 leading-relaxed mt-2 pr-4">
-                                El cuidado en cada ingrediente. Opciones sin azúcar, sin gluten y veganas para nutrir sin renunciar al máximo placer.
+                <div class="relative h-full flex flex-col justify-end p-6 md:p-10 lg:p-14 group">
+                    <span class="text-[#F1849A]/90 text-[10px] tracking-[0.3em] uppercase font-bold mb-2 block">Línea Gluten Free</span>
+                    <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">Gluten Free</h3>
+                    <div class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500">
+                        <div class="overflow-hidden">
+                            <p class="text-stone-200/90 font-light text-sm md:text-base leading-relaxed max-w-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                                Harinas de almendras, coco y arroz. Postres suaves y livianos, aptos para celíacos sin perder textura ni sabor.
                             </p>
-                            <a href="/categoria/amor-de-madre" class="inline-flex items-center gap-3 text-[#F9D0D7] font-semibold uppercase tracking-widest text-xs hover:text-white transition-colors group/btn">
-                                Explorar Bienestar 
-                                <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 transform group-hover/btn:translate-x-2 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stevia -->
+            <div class="group relative flex-1 hover:flex-[2.2] transition-all duration-600 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden">
+                <img src="/images/stevia.jpeg" alt="Línea Stevia" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110 grayscale-[30%] group-hover:grayscale-0" />
+                <div class="absolute inset-0 bg-gradient-to-r from-stone-900/85 via-stone-900/40 to-transparent group-hover:from-stone-900/70 transition-colors duration-500"></div>
+                
+                <div class="relative h-full flex flex-col justify-end p-6 md:p-10 lg:p-14 group">
+                    <span class="text-[#F1849A]/90 text-[10px] tracking-[0.3em] uppercase font-bold mb-2 block">Línea Stevia</span>
+                    <h3 class="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-3">Stevia</h3>
+                    <div class="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-500">
+                        <div class="overflow-hidden">
+                            <p class="text-stone-200/90 font-light text-sm md:text-base leading-relaxed max-w-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
+                                Endulzados con Stevia al 100%, sin azúcar añadida. Ideales para diabéticos o quienes buscan disfrutar de lo dulce cuidando su salud.
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -147,99 +202,94 @@ import ProductCarousel from '../components/react/ProductCarousel';
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-6 py-16 md:py-24">
-        <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
-            <div class="flex-1">
-                <img src="/images/vegana.jpeg" alt="Pasteles saludables" class="w-full rounded-2xl " />
-            </div>
-            <div class="flex-1">
-                <h2 class="text-3xl font-bold text-[#343E2C] mb-6">El arte del equilibrio perfecto</h2>
-                <p class="text-[#343E2C]/70 mb-6 font-light leading-relaxed">
-                    En <b>Madre</b>, creemos que lo saludable también puede ser delicioso. Nuestras líneas de pasteles están diseñadas para quienes buscan cuidar su cuerpo sin renunciar a los gustos verdaderos. 
+    <!-- FEATURES / WHY US SECTION -->
+    <section class="scroll-reveal bg-gradient-to-b from-stone-50 to-white py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 md:mb-20">
+                <span class="text-xs tracking-[0.3em] text-[#F1849A] uppercase font-bold mb-4 block">Por qué elegirnos</span>
+                <h2 class="text-3xl md:text-5xl font-light text-[#31470b] mb-6">El arte del <span class="font-serif italic font-medium text-[#e07389]">equilibrio perfecto</span></h2>
+                <p class="text-[#31470b]/60 max-w-xl mx-auto font-light leading-relaxed">
+                    En Madre creemos que lo saludable también puede ser delicioso. Nuestras líneas están diseñadas para quienes buscan cuidar su cuerpo sin renunciar a los gustos verdaderos.
                 </p>
-                <div class="grid grid-cols-2 gap-6 mb-8">
-                    <div class="border-l-2 border-[#F1849A] pl-4">
-                        <h4 class="font-semibold text-[#343E2C]">100% Sin Culpa</h4>
-                        <p class="text-sm text-[#343E2C]/60">Ingredientes cuidadosamente seleccionados.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                <div class="group relative bg-white rounded-2xl p-8 md:p-10 border border-stone-100 hover:border-[#F1849A]/20 hover:shadow-xl hover:shadow-[#F1849A]/5 hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-[#F9D0D7]/30 flex items-center justify-center mb-6 group-hover:bg-[#F1849A]/20 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-[#e07389]"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
                     </div>
-                    <div class="border-l-2 border-[#F1849A] pl-4">
-                        <h4 class="font-semibold text-[#343E2C]">Hecho a Mano</h4>
-                        <p class="text-sm text-[#343E2C]/60">Cada pastel es una obra de arte artesanal.</p>
-                    </div>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-3">100% Sin Culpa</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed">
+                        Ingredientes cuidadosamente seleccionados, sin conservantes ni aditivos artificiales. Solo lo mejor de la naturaleza en cada bocado.
+                    </p>
                 </div>
-                <a href="/tienda" class="text-[#F1849A] font-semibold border-b border-[#F1849A] pb-1 hover:text-[#e07389] transition">Explorar nuestras líneas &rarr;</a>
+
+                <div class="group relative bg-white rounded-2xl p-8 md:p-10 border border-stone-100 hover:border-[#F1849A]/20 hover:shadow-xl hover:shadow-[#F1849A]/5 hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-[#F9D0D7]/30 flex items-center justify-center mb-6 group-hover:bg-[#F1849A]/20 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-[#e07389]"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-3">Hecho a Mano</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed">
+                        Cada pastel es elaborado artesanalmente. El cuidado y la dedicación se sienten en la textura, el aroma y el sabor de cada creación.
+                    </p>
+                </div>
+
+                <div class="group relative bg-white rounded-2xl p-8 md:p-10 border border-stone-100 hover:border-[#F1849A]/20 hover:shadow-xl hover:shadow-[#F1849A]/5 hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-[#F9D0D7]/30 flex items-center justify-center mb-6 group-hover:bg-[#F1849A]/20 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-[#e07389]"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/></svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-3">Hecho con Amor</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed">
+                        Cada receta nace del deseo de nutrir a quienes amamos. Ponemos pasión en cada paso para que sientas el cariño en cada sabor.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mt-14">
+                <a href="/tienda" class="group inline-flex items-center gap-2 text-[#F1849A] font-semibold hover:text-[#e07389] transition-colors">
+                    Explorar todas nuestras líneas
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </a>
             </div>
         </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-6 pb-16 md:pb-24">
-        <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 mb-10">
-            <div>
-                <h2 class="text-3xl font-bold text-[#343E2C] mb-2">Productos Destacados</h2>
-                <p class="text-[#343E2C]/60 font-light">Nuestras creaciones más solicitadas.</p>
-            </div>
-            <a href="/tienda" class="text-sm font-semibold text-[#F1849A] hover:text-[#e07389] transition">Ver catálogo completo &rarr;</a>
+    <!-- PRODUCTOS DESTACADOS -->
+    <section class="scroll-reveal max-w-7xl mx-auto px-6 py-20 md:py-28">
+        <div class="text-center mb-14">
+            <span class="text-xs tracking-[0.3em] text-[#F1849A] uppercase font-bold mb-4 block">Lo más pedido</span>
+            <h2 class="text-3xl md:text-5xl font-light text-[#31470b] mb-4">Productos Destacados</h2>
+            <p class="text-[#31470b]/50 font-light max-w-lg mx-auto">
+                Nuestras creaciones más solicitadas por quienes ya confían en nosotros.
+            </p>
+            <a href="/tienda" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#F1849A] hover:text-[#e07389] transition-colors mt-4">
+                Ver catálogo completo
+                <svg fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </a>
         </div>
-        
+
         <ProductCarousel client:load allProducts={products} />
     </section>
 
-    <!-- NEW CATEGORIES ACCORDION SECTION -->
-    <section class="w-full flex flex-col md:flex-row overflow-hidden border-y border-stone-200 h-[auto] md:h-[70vh]">
-        <!-- Categoria 1 -->
-        <div class="group relative flex-1 hover:flex-[3] transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden h-full">
-            <img src="/images/vegana.jpeg" alt="Línea Vegana" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 group-hover:brightness-75 brightness-75 md:grayscale-[40%] group-hover:grayscale-0" />
-            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/90 via-stone-900/10 to-transparent"></div>
-            
-            <div class="absolute inset-x-0 bottom-0 p-6 md:p-10 flex flex-col justify-end items-center text-center text-white h-full pointer-events-none">
-                 <h3 class="text-2xl md:text-4xl font-bold uppercase tracking-widest drop-shadow-md transition-transform duration-500 md:mb-0 mb-4">Línea Vegana</h3>
-                 
-                 <div class="flex flex-col items-center overflow-hidden max-h-40 md:max-h-0 opacity-100 md:opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-700 ease-in-out md:mt-4 pointer-events-auto">
-                     <p class="text-sm md:text-base font-light mb-4 md:mb-6 text-stone-200">
-                         Sin Huevo
-                     </p>
-                     <a href="/categoria/vegana" class="inline-block bg-[#F1849A] hover:bg-white hover:text-[#343E2C] text-white text-sm font-semibold py-2 px-6 md:py-3 md:px-8 transition-colors duration-300">
-                         VER PRODUCTOS
-                     </a>
-                 </div>
-            </div>
-        </div>
-
-        <!-- Categoria 2 -->
-        <div class="group relative flex-1 hover:flex-[3] transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden h-full border-t md:border-t-0 md:border-l border-stone-800/30">
-            <img src="/images/gluten-free.jpeg" alt="Línea Gluten Free" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 group-hover:brightness-75 brightness-75 md:grayscale-[40%] group-hover:grayscale-0" />
-            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/90 via-stone-900/10 to-transparent"></div>
-            
-            <div class="absolute inset-x-0 bottom-0 p-6 md:p-10 flex flex-col justify-end items-center text-center text-white h-full pointer-events-none">
-                 <h3 class="text-2xl md:text-4xl font-bold uppercase tracking-widest drop-shadow-md transition-transform duration-500 md:mb-0 mb-4">Línea Gluten Free</h3>
-                 
-                 <div class="flex flex-col items-center overflow-hidden max-h-40 md:max-h-0 opacity-100 md:opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-700 ease-in-out md:mt-4 pointer-events-auto">
-                     <p class="text-sm md:text-base font-light mb-4 md:mb-6 text-stone-200">
-                         Harina de almendras, coco y arroz
-                     </p>
-                     <a href="/categoria/gluten-free" class="inline-block bg-[#F1849A] hover:bg-white hover:text-[#343E2C] text-white text-sm font-semibold py-2 px-6 md:py-3 md:px-8 transition-colors duration-300">
-                         VER PRODUCTOS
-                     </a>
-                 </div>
-            </div>
-        </div>
-
-        <!-- Categoria 3 -->
-        <div class="group relative flex-1 hover:flex-[3] transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden h-full border-t md:border-t-0 md:border-l border-stone-800/30">
-            <img src="/images/stevia.jpeg" alt="Línea Stevia" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 group-hover:brightness-75 brightness-75 md:grayscale-[40%] group-hover:grayscale-0" />
-            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/90 via-stone-900/10 to-transparent"></div>
-            
-            <div class="absolute inset-x-0 bottom-0 p-6 md:p-10 flex flex-col justify-end items-center text-center text-white h-full pointer-events-none">
-                 <h3 class="text-2xl md:text-4xl font-bold uppercase tracking-widest drop-shadow-md transition-transform duration-500 md:mb-0 mb-4">Línea Stevia</h3>
-                 
-                 <div class="flex flex-col items-center overflow-hidden max-h-40 md:max-h-0 opacity-100 md:opacity-0 group-hover:max-h-40 group-hover:opacity-100 transition-all duration-700 ease-in-out md:mt-4 pointer-events-auto">
-                     <p class="text-sm md:text-base font-light mb-4 md:mb-6 text-stone-200">
-                         Especial para diabéticos
-                     </p>
-                     <a href="/categoria/stevia" class="inline-block bg-[#F1849A] hover:bg-white hover:text-[#343E2C] text-white text-sm font-semibold py-2 px-6 md:py-3 md:px-8 transition-colors duration-300">
-                         VER PRODUCTOS
-                     </a>
-                 </div>
+    <!-- FINAL CTA SECTION -->
+    <section class="scroll-reveal relative bg-white pt-20 md:pt-28 pb-10 border-t border-stone-100">
+        <div class="relative max-w-3xl mx-auto px-6 text-center">
+            <span class="text-xs tracking-[0.3em] text-[#F1849A] uppercase font-bold mb-6 block">Haz tu pedido</span>
+            <h2 class="text-3xl md:text-5xl font-light text-[#31470b] mb-6 leading-tight">
+                ¿Listo para disfrutar de <span class="font-serif italic font-medium text-[#e07389]">lo mejor</span>?
+            </h2>
+            <p class="text-[#31470b]/60 font-light leading-relaxed mb-10 max-w-xl mx-auto">
+                Todos nuestros pasteles se preparan a pedido con 3 días de anticipación. Escríbenos y haremos realidad tu antojo más saludable.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="/tienda" class="group inline-flex items-center gap-2 bg-[#31470b] text-white px-10 py-4 font-semibold tracking-wider rounded-xl hover:bg-[#3d5a12] hover:shadow-xl hover:shadow-[#31470b]/30 hover:-translate-y-0.5 transition-all duration-300">
+                    VER CATÁLOGO
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="https://api.whatsapp.com/send?phone=573105079439" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-[#25D366] text-white px-10 py-4 font-semibold tracking-wider rounded-xl hover:bg-[#1da851] hover:shadow-xl hover:shadow-[#25D366]/30 hover:-translate-y-0.5 transition-all duration-300">
+                    <svg fill="currentColor" viewBox="0 0 24 24" class="w-5 h-5"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                    ESCRIBIR POR WHATSAPP
+                </a>
             </div>
         </div>
     </section>
@@ -287,5 +337,98 @@ import ProductCarousel from '../components/react/ProductCarousel';
             50% { transform: translateY(-100px) translateX(30px); opacity: 0.8; }
             75% { opacity: 1; }
         }
+
+        .animate-gradient-shift {
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .animate-bounce-slow {
+            animation: bounceSlow 3s ease-in-out infinite;
+        }
+
+        @keyframes bounceSlow {
+            0%, 100% { transform: translate(-50%, 0); }
+            50% { transform: translate(-50%, -10px); }
+        }
+
+        .animate-scroll-dot {
+            animation: scrollDot 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollDot {
+            0% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(12px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 0.6; }
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .scroll-reveal.reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
     </style>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+    </script>
+
+    <script>
+        function animateCounter(el) {
+            const target = parseInt(el.dataset.target, 10);
+            const suffix = el.dataset.suffix || '';
+            const duration = 1500;
+            const steps = Math.max(1, Math.min(target, 40));
+            const intervalMs = duration / steps;
+            let step = 0;
+
+            const timer = setInterval(() => {
+                step++;
+                const progress = step / steps;
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const val = Math.round(target * eased);
+
+                if (step >= steps) {
+                    clearInterval(timer);
+                    el.textContent = target + suffix;
+                } else {
+                    el.textContent = val + suffix;
+                }
+            }, intervalMs);
+        }
+
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.stat-number');
+                    counters.forEach(c => animateCounter(c));
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.2 });
+
+        const statsSection = document.getElementById('stats-section');
+        if (statsSection) {
+            statsObserver.observe(statsSection);
+        }
+    </script>
 </Layout>

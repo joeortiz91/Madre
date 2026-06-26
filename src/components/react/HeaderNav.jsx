@@ -1,12 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { ShoppingBag, User, Menu, X, ChevronDown } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { ShoppingCart, User, Menu, X } from 'lucide-react';
 import { useCartStore } from '../../store/cartStore';
 import { useAuthStore } from '../../store/authStore';
 import CartFlyout from './CartFlyout';
 import AuthModal from './AuthModal';
-
-const navLinkClass =
-  'relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#F1849A] after:transition-all after:duration-300 hover:after:w-full hover:text-[#F1849A] transition-colors';
 
 export default function HeaderNav() {
   const [cartOpen, setCartOpen] = useState(false);
@@ -14,8 +11,6 @@ export default function HeaderNav() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef(null);
 
   const cartItems = useCartStore((state) => state.items);
   const user = useAuthStore((state) => state.user);
@@ -36,28 +31,20 @@ export default function HeaderNav() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(e.target)) {
-        setDropdownOpen(false);
-      }
-    };
-    if (dropdownOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [dropdownOpen]);
-
   const closeMobileMenu = () => {
     setMenuOpen(false);
   };
+
+  const navLinkClass = scrolled
+    ? 'relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#F1849A] after:transition-all after:duration-300 hover:after:w-full hover:text-[#F1849A] transition-colors text-stone-800'
+    : 'relative py-1 after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 after:bg-[#F1849A] after:transition-all after:duration-300 hover:after:w-full hover:text-[#F1849A] transition-colors text-white';
 
   return (
     <header
       className={`sticky top-0 z-40 transition-[height,background-color,backdrop-filter,box-shadow,border-color] duration-300 ${
         scrolled
           ? 'bg-white/95 backdrop-blur-xl border-b border-stone-200/80 shadow-[0_1px_3px_rgba(0,0,0,0.04)] h-16'
-          : 'bg-white/70 backdrop-blur-md border-transparent h-20'
+          : 'bg-[#31470b] border-transparent h-20'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 md:px-6 h-full flex items-center justify-between relative">
@@ -65,7 +52,9 @@ export default function HeaderNav() {
         <div className="flex-1 md:hidden">
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="text-stone-500 hover:text-[#F1849A] transition p-1"
+            className={`transition p-1 ${
+              scrolled ? 'text-stone-800 hover:text-[#F1849A]' : 'text-white hover:text-[#F1849A]'
+            }`}
             aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
           >
             {menuOpen ? <X size={26} strokeWidth={1.5} /> : <Menu size={26} strokeWidth={1.5} />}
@@ -81,56 +70,18 @@ export default function HeaderNav() {
           <img
             src="/Logo_Madre.png"
             alt="Madre"
-            className={`w-auto transition-all duration-300 ${scrolled ? 'h-12' : 'h-14'}`}
+            className={`w-auto transition-all duration-300 ${scrolled ? 'h-12' : 'h-14 brightness-0 invert'}`}
           />
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-10 text-sm font-semibold tracking-wide text-stone-500 absolute left-1/2 -translate-x-1/2">
+        <nav className="hidden md:flex items-center gap-10 text-sm font-semibold tracking-wide uppercase absolute left-1/2 -translate-x-1/2">
           <a href="/" className={navLinkClass}>
             Inicio
           </a>
-
-          <div className="relative" ref={dropdownRef}>
-            <button
-              onClick={() => setDropdownOpen(!dropdownOpen)}
-              className={`${navLinkClass} flex items-center gap-1 uppercase`}
-            >
-              Catálogo
-              <ChevronDown
-                size={16}
-                strokeWidth={2}
-                className={`transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`}
-              />
-            </button>
-            {dropdownOpen && (
-              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 bg-white rounded-lg shadow-lg border border-stone-100 py-2 z-50">
-                <a
-                  href="/tienda"
-                  onClick={() => setDropdownOpen(false)}
-                  className="block px-4 py-2 text-sm normal-case text-stone-600 hover:text-[#F1849A] hover:bg-stone-50 transition-colors"
-                >
-                  Ver Catálogo Completo
-                </a>
-                <div className="border-t border-stone-100 my-1" />
-                <a
-                  href="/categoria/por-mi-madre"
-                  onClick={() => setDropdownOpen(false)}
-                  className="block px-4 py-2 text-sm normal-case text-stone-600 hover:text-[#F1849A] hover:bg-stone-50 transition-colors"
-                >
-                  Por Mi Madre
-                </a>
-                <a
-                  href="/categoria/amor-de-madre"
-                  onClick={() => setDropdownOpen(false)}
-                  className="block px-4 py-2 text-sm normal-case text-stone-600 hover:text-[#F1849A] hover:bg-stone-50 transition-colors"
-                >
-                  Amor de Madre
-                </a>
-              </div>
-            )}
-          </div>
-
+          <a href="/tienda" className={navLinkClass}>
+            Productos
+          </a>
           <a href="/sobre-nosotros" className={navLinkClass}>
             Sobre Nosotros
           </a>
@@ -144,7 +95,9 @@ export default function HeaderNav() {
               else setAuthOpen(true);
               closeMobileMenu();
             }}
-            className="text-stone-400 hover:text-[#F1849A] transition flex items-center gap-2 text-sm"
+            className={`transition flex items-center gap-2 text-sm ${
+              scrolled ? 'text-stone-600 hover:text-[#F1849A]' : 'text-white hover:text-[#F1849A]'
+            }`}
             aria-label={user ? 'Cerrar sesión' : 'Iniciar sesión'}
           >
             <User size={24} strokeWidth={1.5} />
@@ -158,10 +111,12 @@ export default function HeaderNav() {
               setCartOpen(true);
               closeMobileMenu();
             }}
-            className="text-stone-400 hover:text-[#F1849A] transition relative"
+            className={`transition relative ${
+              scrolled ? 'text-stone-600 hover:text-[#F1849A]' : 'text-white hover:text-[#F1849A]'
+            }`}
             aria-label="Carrito de compras"
           >
-            <ShoppingBag size={24} strokeWidth={1.5} />
+            <ShoppingCart size={24} strokeWidth={1.5} />
             {mounted && itemCount > 0 && (
               <span className="absolute -top-1.5 -right-2 bg-[#F1849A] text-white text-[10px] w-4.5 h-4.5 flex items-center justify-center rounded-full font-bold">
                 {itemCount}
@@ -177,39 +132,41 @@ export default function HeaderNav() {
           menuOpen ? 'max-h-[500px]' : 'max-h-0'
         }`}
       >
-        <nav className="flex flex-col py-2 px-6 gap-1 bg-white/95 backdrop-blur-xl border-t border-stone-100 text-sm font-semibold tracking-wide uppercase">
+        <nav
+          className={`flex flex-col py-2 px-6 gap-1 border-t text-sm font-semibold tracking-wide uppercase ${
+            scrolled
+              ? 'bg-white/95 backdrop-blur-xl border-stone-100'
+              : 'bg-[#31470b] border-[#3d5a12]'
+          }`}
+        >
           <a
             href="/"
             onClick={closeMobileMenu}
-            className="hover:text-[#F1849A] transition py-4 border-b border-stone-100 flex items-center"
+            className={`transition py-4 border-b flex items-center ${
+              scrolled
+                ? 'border-stone-100 text-stone-800 hover:text-[#F1849A]'
+                : 'border-[#3d5a12] text-white hover:text-[#F1849A]'
+            }`}
           >
             Inicio
           </a>
           <a
             href="/tienda"
             onClick={closeMobileMenu}
-            className="hover:text-[#F1849A] transition py-4 border-b border-stone-100 flex items-center"
+            className={`transition py-4 border-b flex items-center ${
+              scrolled
+                ? 'border-stone-100 text-stone-800 hover:text-[#F1849A]'
+                : 'border-[#3d5a12] text-white hover:text-[#F1849A]'
+            }`}
           >
-            Catálogo Completo
-          </a>
-          <a
-            href="/categoria/por-mi-madre"
-            onClick={closeMobileMenu}
-            className="hover:text-[#F1849A] transition py-4 border-b border-stone-100 flex items-center pl-4"
-          >
-            Por Mi Madre
-          </a>
-          <a
-            href="/categoria/amor-de-madre"
-            onClick={closeMobileMenu}
-            className="hover:text-[#F1849A] transition py-4 border-b border-stone-100 flex items-center pl-4"
-          >
-            Amor de Madre
+            Productos
           </a>
           <a
             href="/sobre-nosotros"
             onClick={closeMobileMenu}
-            className="hover:text-[#F1849A] transition py-4 flex items-center"
+            className={`transition py-4 flex items-center ${
+              scrolled ? 'text-stone-800 hover:text-[#F1849A]' : 'text-white hover:text-[#F1849A]'
+            }`}
           >
             Sobre Nosotros
           </a>

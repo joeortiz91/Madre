@@ -5,10 +5,36 @@ import { products } from '../data/products.js';
 ---
 
 <Layout title="Catálogo">
-    <div class="bg-stone-50 py-16 border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-6">
-            <h1 class="text-4xl font-bold text-[#343E2C] mb-4">Nuestro Catálogo</h1>
-            <p class="text-[#343E2C]/70 max-w-2xl font-light leading-relaxed">Explora todas nuestras deliciosas creaciones. Recuerda que puedes personalizar las líneas según tus necesidades nutricionales para un disfrute completamente saludable.</p>
+    <div class="relative overflow-hidden bg-gradient-to-br from-[#F9D0D7]/40 via-white to-[#F9D0D7]/20 py-20 md:py-28 border-b border-[#F9D0D7]/30">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#F1849A]/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-[#F9D0D7]/20 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/4 pointer-events-none"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-6">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-[2px] w-12 bg-[#F1849A]"></div>
+                <span class="text-xs font-bold tracking-[0.3em] text-[#F1849A] uppercase">Nuestros Productos</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-light text-[#31470b] mb-6 leading-tight">
+                Catálogo <span class="font-serif italic font-medium text-[#e07389]">Completo</span>
+            </h1>
+            <p class="text-[#31470b]/60 max-w-2xl font-light leading-relaxed text-lg">
+                Explora todas nuestras deliciosas creaciones. Personaliza las líneas según tus necesidades nutricionales para un disfrute completamente saludable.
+            </p>
+            <div class="mt-8 flex items-center gap-4 text-sm text-[#31470b]/50">
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    Vegana
+                </span>
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+                    Gluten Free
+                </span>
+                <span class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-rose-400"></span>
+                    Stevia
+                </span>
+            </div>
         </div>
     </div>
     

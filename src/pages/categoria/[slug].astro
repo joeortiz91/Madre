@@ -4,38 +4,32 @@ import ProductGrid from '../../components/react/ProductGrid.jsx';
 import { products } from '../../data/products.js';
 
 export function getStaticPaths() {
-  const CATEGORY_MAP = {
+  const LINE_MAP = {
     'vegana': {
       title: 'Línea Vegana',
       description: 'Creaciones totalmente a base de plantas con un inigualable sabor. Libres de huevo e ingredientes lácteos.',
+      line: 'Vegana',
     },
     'gluten-free': {
       title: 'Línea Gluten Free',
       description: 'Harina de almendras, coco y arroz. Deliciosos postres libres de gluten.',
+      line: 'Gluten Free',
     },
     'stevia': {
       title: 'Línea Stevia',
       description: 'Especial para diabéticos. Pasteles endulzados cien por ciento con Stevia, ideales para cuidar tu salud sin perderte el disfrute.',
+      line: 'Stevia',
     },
-    'sin-azucar': {
-      title: 'Línea Sin Azúcar',
-      description: 'Pasteles endulzados cien por ciento con Stevia, ideales para cuidar tu salud sin perderte el disfrute.',
-    },
-    'amor-de-madre': {
-      title: 'Amor de Madre',
-      description: 'Los clásicos e inconfundibles sabores tradicionales de casa evocando recuerdos muy dulces.',
-      initialCategory: 'Amor de Madre',
-    },
-    'por-mi-madre': {
-      title: 'Por Mi Madre',
-      description: 'Nuestra línea insignia especializada de postres premium de autor con mezclas exquisitas y sofisticadas.',
-      initialCategory: 'Por mi Madre',
+    'integral': {
+      title: 'Línea Integral',
+      description: 'Pasteles elaborados con ingredientes integrales, harinas naturales y sin procesar. Nutrición y sabor en cada bocado.',
+      line: null,
     },
   };
 
-  return Object.keys(CATEGORY_MAP).map(slug => ({
+  return Object.keys(LINE_MAP).map(slug => ({
     params: { slug },
-    props: { category: CATEGORY_MAP[slug] },
+    props: { category: LINE_MAP[slug] },
   }));
 }
 
@@ -45,8 +39,8 @@ const { category } = Astro.props;
 <Layout title={category.title}>
     <div class="bg-gradient-to-b from-[#F9D0D7]/30 via-stone-100 to-[#faf8f5] py-20 border-b border-[#F9D0D7]/40">
         <div class="max-w-7xl mx-auto px-6">
-            <h1 class="text-4xl md:text-5xl font-bold text-[#343E2C] mb-4">{category.title}</h1>
-            <p class="text-[#343E2C]/70 max-w-2xl font-light leading-relaxed text-lg">{category.description}</p>
+            <h1 class="text-4xl md:text-5xl font-bold text-[#31470b] mb-4">{category.title}</h1>
+            <p class="text-[#31470b]/70 max-w-2xl font-light leading-relaxed text-lg">{category.description}</p>
         </div>
     </div>
     <div class="relative bg-[#faf8f5]">
@@ -54,7 +48,7 @@ const { category } = Astro.props;
         <ProductGrid
             client:load
             products={products}
-            initialCategory={category.initialCategory || "Todas"}
+            initialLine={category.line}
             hideFilters={true}
         />
     </div>

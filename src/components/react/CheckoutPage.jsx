@@ -7,22 +7,22 @@ export default function CheckoutPage() {
 
     useEffect(() => { setMounted(true); }, []);
 
-    if (!mounted) return <div className="py-24 text-center text-[#343E2C]/60">Cargando...</div>;
+    if (!mounted) return <div className="py-24 text-center text-[#31470b]/60">Cargando...</div>;
 
     const subtotal = items.reduce((acc, item) => acc + (item.price * item.qty), 0);
     const formatter = new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 });
 
     return (
         <div className="max-w-4xl mx-auto px-6 py-16 md:py-24">
-            <h1 className="text-3xl md:text-4xl font-bold text-[#343E2C] mb-10">Resumen de tu Orden</h1>
+            <h1 className="text-3xl md:text-4xl font-bold text-[#31470b] mb-10">Resumen de tu Orden</h1>
             
             {items.length === 0 ? (
                 <div className="text-center py-20 bg-stone-50 rounded-xl border border-gray-100">
-                    <p className="text-[#343E2C]/60 mb-6 text-lg">No tienes productos en el carrito.</p>
+                    <p className="text-[#31470b]/60 mb-6 text-lg">No tienes productos en el carrito.</p>
                     <a href="/tienda" className="inline-block bg-[#F1849A] text-white px-10 py-4 font-semibold tracking-wide uppercase rounded hover:bg-[#e07389] transition">Ir a la tienda</a>
                 </div>
             ) : (
-                <div className="bg-white border border-gray-100 rounded-xl p-6 md:p-10 shadow-sm text-[#343E2C]/70">
+                <div className="bg-white border border-gray-100 rounded-xl p-6 md:p-10 shadow-sm text-[#31470b]/70">
                     <div className="space-y-6 flex flex-col">
                         {items.map((item, index) => (
                            <div key={index} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 border-b border-gray-100 pb-6">
@@ -31,12 +31,12 @@ export default function CheckoutPage() {
                                         <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
                                     </div>
                                     <div className="flex-grow">
-                                        <h3 className="font-semibold text-[#343E2C] text-lg mb-1">{item.name}</h3>
+                                        <h3 className="font-semibold text-[#31470b] text-lg mb-1">{item.name}</h3>
                                         <p className="text-xs sm:text-sm">Tamaño: {item.size} • Línea: {item.line}</p>
-                                        <p className="text-xs sm:text-sm mt-1 text-[#343E2C]/50">Cant: {item.qty} × {formatter.format(item.price)}</p>
+                                        <p className="text-xs sm:text-sm mt-1 text-[#31470b]/50">Cant: {item.qty} × {formatter.format(item.price)}</p>
                                     </div>
                                 </div>
-                                <div className="text-xl font-bold text-[#343E2C] sm:ml-4 text-right">
+                                <div className="text-xl font-bold text-[#31470b] sm:ml-4 text-right">
                                     {formatter.format(item.price * item.qty)}
                                 </div>
                            </div> 
@@ -45,7 +45,7 @@ export default function CheckoutPage() {
                     
                     <div className="mt-8 pt-8">
                         <div className="flex justify-between items-center mb-8">
-                            <span className="text-xl font-medium text-[#343E2C]/80">Total a Pagar</span>
+                            <span className="text-xl font-medium text-[#31470b]/80">Total a Pagar</span>
                             <span className="text-4xl font-bold text-[#F1849A]">{formatter.format(subtotal)}</span>
                         </div>
                         

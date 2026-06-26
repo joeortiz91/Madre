@@ -4,76 +4,165 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout title="Sobre Nosotros">
     <!-- Hero Section -->
-    <section class="relative h-[60vh] flex items-center justify-center overflow-hidden">
+    <section class="relative h-[75vh] flex items-center justify-center overflow-hidden">
         <div class="absolute inset-0">
             <img 
                 src="/images/sobre-nosotros.jpeg" 
                 alt="Nuestra historia - Madre Bakery" 
                 class="w-full h-full object-cover"
             />
-            <div class="absolute inset-0 bg-stone-900/60"></div>
+            <div class="absolute inset-0 bg-gradient-to-b from-stone-900/30 via-stone-900/50 to-stone-900/80"></div>
         </div>
         
-        <div class="relative text-center px-6 max-w-4xl mx-auto text-white mt-10">
-            <span class="block text-sm uppercase tracking-[0.3em] mb-4 text-[#F9D0D7]">Nuestra Esencia</span>
-            <h1 class="text-4xl md:text-7xl font-bold mb-6 tracking-wide uppercase">El Alma de <br/> Madre</h1>
+        <div class="relative text-center px-6 max-w-4xl mx-auto text-white">
+            <span class="inline-block text-xs tracking-[0.4em] uppercase mb-6 text-[#F9D0D7]/90 border border-[#F9D0D7]/20 rounded-full px-6 py-2 backdrop-blur-sm">
+                Nuestra Esencia
+            </span>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-light mb-6 leading-[1.1]">
+                El Alma de <br/>
+                <span class="font-serif italic font-medium text-transparent bg-clip-text bg-gradient-to-r from-[#F1849A] to-[#F9D0D7]">Madre</span>
+            </h1>
+            <p class="text-base md:text-lg text-white/70 font-light max-w-xl mx-auto">
+                Repostería artesanal con propósito. Donde el sabor y el bienestar se encuentran.
+            </p>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
+            <span class="text-[10px] uppercase tracking-[0.3em] text-white/40">Descubre más</span>
+            <div class="w-5 h-8 rounded-full border-2 border-white/20 flex items-start justify-center p-1">
+                <div class="w-1.5 h-1.5 rounded-full bg-white/60 animate-scroll-dot"></div>
+            </div>
         </div>
     </section>
 
-    <!-- Manifesto / Historia -->
-    <section class="max-w-5xl mx-auto px-6 py-16 md:py-24 text-center">
-        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="w-12 h-12 mx-auto text-[#F1849A] mb-8">
-            <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/>
-            <path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/>
-            <path d="M2 21h20"/>
-            <path d="M7 8v3"/>
-            <path d="M12 8v3"/>
-            <path d="M17 8v3"/>
-            <path d="M7 4h.01"/>
-            <path d="M12 4h.01"/>
-            <path d="M17 4h.01"/>
-        </svg>
-        <h2 class="text-3xl md:text-4xl font-bold text-[#343E2C] mb-8 uppercase tracking-widest">Mucho más que repostería</h2>
-        <div class="space-y-6 text-lg text-[#343E2C]/70 font-light leading-relaxed md:px-12">
+    <!-- Manifiesto / Historia -->
+    <section class="scroll-reveal max-w-5xl mx-auto px-6 py-20 md:py-32 text-center">
+        <div class="w-16 h-16 mx-auto mb-8 rounded-2xl bg-[#F9D0D7]/30 flex items-center justify-center">
+            <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-[#e07389]">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"/>
+            </svg>
+        </div>
+        <span class="text-xs tracking-[0.3em] text-[#F1849A] uppercase font-bold mb-4 block">Nuestro Propósito</span>
+        <h2 class="text-3xl md:text-5xl font-light text-[#31470b] mb-10 leading-tight">
+            Mucho más que <span class="font-serif italic font-medium text-[#e07389]">repostería</span>
+        </h2>
+        <div class="space-y-6 text-base md:text-lg text-[#31470b]/70 font-light leading-relaxed md:px-12 max-w-3xl mx-auto">
             <p>
-                <strong>MADRE BAKERY</strong> nació en Cali con un propósito claro: redefinir la indulgencia. Creemos fervientemente que el placer de un buen postre no tiene por qué estar reñido con el bienestar de tu cuerpo. 
+                <strong class="text-[#31470b] font-semibold">MADRE BAKERY</strong> nació en Cali con un propósito claro: redefinir la indulgencia. Creemos que el placer de un buen postre no tiene por qué estar reñido con el bienestar de tu cuerpo.
             </p>
             <p>
-                Nuestra inspiración surge de la calidez, el cuidado y el amor incondicional que solo una madre puede brindar. Cada receta, cada ingrediente y cada detalle de nuestra producción está pensado para ofrecerte lo mejor de dos mundos: <em>sabor extraordinario y consciencia nutricional</em>.
+                Nuestra inspiración surge de la calidez, el cuidado y el amor incondicional que solo una madre puede brindar. Cada receta, cada ingrediente y cada detalle está pensado para ofrecerte lo mejor de dos mundos: <em class="text-[#e07389] not-italic font-medium">sabor extraordinario y consciencia nutricional</em>.
+            </p>
+        </div>
+        <div class="mt-12 inline-block border-l-2 border-[#F1849A] pl-6 py-3 text-left">
+            <p class="text-xl md:text-2xl font-serif italic text-[#31470b]/80">
+                "Creamos para quienes aman comer bien y vivir mejor."
             </p>
         </div>
     </section>
 
     <!-- Three Pillars -->
-    <section class="bg-stone-50 py-16 md:py-24 border-y border-stone-100">
+    <section class="scroll-reveal bg-stone-50 py-20 md:py-32 border-y border-stone-100">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-[#343E2C] tracking-wider uppercase mb-4">Nuestros Pilares</h2>
-                <p class="text-[#343E2C]/60 font-light max-w-2xl mx-auto">La excelencia no es un accidente, es el resultado de un compromiso inquebrantable con la calidad.</p>
+            <div class="text-center mb-16 md:mb-20">
+                <span class="text-xs tracking-[0.3em] text-[#F1849A] uppercase font-bold mb-4 block">La base de todo</span>
+                <h2 class="text-3xl md:text-5xl font-light text-[#31470b] mb-6">
+                    Nuestros <span class="font-serif italic font-medium text-[#e07389]">Pilares</span>
+                </h2>
+                <p class="text-[#31470b]/50 font-light max-w-xl mx-auto">
+                    La excelencia no es un accidente, es el resultado de un compromiso inquebrantable con la calidad.
+                </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16">
-                <div class="text-left border-t border-stone-300 pt-8">
-                    <span class="block text-sm text-[#F1849A] font-semibold tracking-widest mb-6">01</span>
-                    <h3 class="text-xl font-bold text-[#343E2C] mb-4 uppercase tracking-wide">Materia Prima Premium</h3>
-                    <p class="text-[#343E2C]/70 font-light leading-relaxed">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+                <div class="group bg-white rounded-2xl p-8 md:p-10 border border-stone-100 hover:border-[#F1849A]/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-[#F9D0D7]/30 flex items-center justify-center mb-6 group-hover:bg-[#F1849A]/20 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-[#e07389]">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456zM16.894 20.567L16.5 21.75l-.394-1.183a2.25 2.25 0 00-1.423-1.423L13.5 18.75l1.183-.394a2.25 2.25 0 001.423-1.423l.394-1.183.394 1.183a2.25 2.25 0 001.423 1.423l1.183.394-1.183.394a2.25 2.25 0 00-1.423 1.423z"/>
+                        </svg>
+                    </div>
+                    <span class="text-sm text-[#F1849A] font-semibold tracking-widest mb-4 block">01</span>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-4">Materia Prima Premium</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed">
                         Seleccionamos minuciosamente harinas alternativas (almendras, coco, arroz), endulzantes naturales como la stevia y productos de la más alta calidad para garantizar texturas y sabores inigualables.
                     </p>
                 </div>
                 
-                <div class="text-left border-t border-stone-300 pt-8">
-                    <span class="block text-sm text-[#F1849A] font-semibold tracking-widest mb-6">02</span>
-                    <h3 class="text-xl font-bold text-[#343E2C] mb-4 uppercase tracking-wide">Consciencia Corporal</h3>
-                    <p class="text-[#343E2C]/70 font-light leading-relaxed">
-                        Entendemos las diversas necesidades alimentarias. Por eso, desarrollamos líneas especializadas 100% Veganas, Libres de Gluten y Sin Azúcar Añadida. Disfrute seguro para todos.
+                <div class="group bg-white rounded-2xl p-8 md:p-10 border border-stone-100 hover:border-[#F1849A]/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-[#F9D0D7]/30 flex items-center justify-center mb-6 group-hover:bg-[#F1849A]/20 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-[#e07389]">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                        </svg>
+                    </div>
+                    <span class="text-sm text-[#F1849A] font-semibold tracking-widest mb-4 block">02</span>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-4">Consciencia Corporal</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed">
+                        Entendemos las diversas necesidades alimentarias. Por eso desarrollamos líneas 100% Veganas, Libres de Gluten y Sin Azúcar Añadida. Disfrute seguro para todos.
                     </p>
                 </div>
 
-                <div class="text-left border-t border-stone-300 pt-8">
-                    <span class="block text-sm text-[#F1849A] font-semibold tracking-widest mb-6">03</span>
-                    <h3 class="text-xl font-bold text-[#343E2C] mb-4 uppercase tracking-wide">Arte Hecho a Mano</h3>
-                    <p class="text-[#343E2C]/70 font-light leading-relaxed">
-                        Alejados de la producción masiva, cada uno de nuestros pasteles es horneado y decorado de forma completamente artesanal en nuestro centro de producción en Cali. 
+                <div class="group bg-white rounded-2xl p-8 md:p-10 border border-stone-100 hover:border-[#F1849A]/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-500">
+                    <div class="w-14 h-14 rounded-2xl bg-[#F9D0D7]/30 flex items-center justify-center mb-6 group-hover:bg-[#F1849A]/20 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-[#e07389]">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.633 10.25c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 012.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 00.322-1.672V2.75a.75.75 0 01.75-.75 2.25 2.25 0 012.25 2.25c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282m0 0h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 01-2.649 7.521c-.388.482-.987.729-1.605.729H13.48c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 00-1.423-.23H5.904m10.598-9.75H14.25M5.904 18.5c.083.205.173.405.27.602.197.4-.078.898-.523.898h-.908c-.889 0-1.713-.518-1.972-1.368a12 12 0 01-.521-3.507c0-1.553.295-3.036.831-4.398C3.387 9.953 4.167 9.5 5 9.5h1.053c.472 0 .745.556.5.96a8.958 8.958 0 00-1.302 4.665c0 1.194.232 2.333.654 3.375z"/>
+                        </svg>
+                    </div>
+                    <span class="text-sm text-[#F1849A] font-semibold tracking-widest mb-4 block">03</span>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-4">Arte Hecho a Mano</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed">
+                        Alejados de la producción masiva, cada uno de nuestros pasteles es horneado y decorado de forma completamente artesanal en nuestro centro de producción en Cali.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nuestra Historia Timeline -->
+    <section class="scroll-reveal py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 md:mb-20">
+                <span class="text-xs tracking-[0.3em] text-[#F1849A] uppercase font-bold mb-4 block">Nuestro camino</span>
+                <h2 class="text-3xl md:text-5xl font-light text-[#31470b] mb-6">
+                    Nuestra <span class="font-serif italic font-medium text-[#e07389]">Historia</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                <div class="group relative text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-[#F9D0D7]/30 flex items-center justify-center group-hover:bg-[#F1849A]/20 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-[#e07389]">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-3">El Inicio</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed max-w-xs mx-auto">
+                        Nacimos del amor por la repostería casera y la necesidad de crear opciones saludables para quienes amamos. Cada receta fue probada y perfeccionada en casa.
+                    </p>
+                </div>
+
+                <div class="group relative text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-[#F9D0D7]/30 flex items-center justify-center group-hover:bg-[#F1849A]/20 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-[#e07389]">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-3">La Pasión</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed max-w-xs mx-auto">
+                        Convertimos nuestra pasión en un oficio. Creamos líneas especializadas sin sacrificar sabor: Vegana, Gluten Free y Stevia. Cada una con su propio carácter.
+                    </p>
+                </div>
+
+                <div class="group relative text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-[#F9D0D7]/30 flex items-center justify-center group-hover:bg-[#F1849A]/20 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7 text-[#e07389]">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-3">El Futuro</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed max-w-xs mx-auto">
+                        Seguimos innovando para ti. Nuevas recetas, más sabores y siempre el mismo compromiso: postres que nutren el cuerpo y alegran el alma.
                     </p>
                 </div>
             </div>
@@ -81,28 +170,141 @@ import Layout from '../layouts/Layout.astro';
     </section>
 
     <!-- Visual Banner -->
-    <section class="h-[50vh] relative flex items-center justify-center bg-fixed" style="background-image: url('/images/banner.jpeg'); background-size: cover; background-position: center;">
-        <div class="absolute inset-0 bg-stone-900/40"></div>
+    <section class="scroll-reveal h-[50vh] relative flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 parallax-bg" style="background-image: url('/images/banner.jpeg'); background-size: cover; background-position: center;">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-stone-900/60 via-stone-900/40 to-stone-900/70"></div>
         <div class="relative text-center px-6">
-            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6 tracking-wide drop-shadow-lg">Sabores que sanan, <br/> recuerdos que perduran.</h2>
+            <h2 class="text-3xl md:text-5xl lg:text-6xl font-light text-white mb-4 leading-tight">
+                Sabores que <span class="font-serif italic text-[#F9D0D7]">sanan</span>,<br/> 
+                recuerdos que perduran.
+            </h2>
         </div>
     </section>
 
-    <!-- Confianza / Cierre -->
-    <section class="max-w-4xl mx-auto px-6 py-16 md:py-24 text-center">
-        <h2 class="text-2xl md:text-3xl font-bold text-[#343E2C] mb-6 uppercase tracking-wider">Tu Confianza, Nuestro Compromiso</h2>
-        <p class="text-lg text-[#343E2C]/70 font-light leading-relaxed mb-10">
-            Detrás de Madre hay un equipo apasionado por la gastronomía saludable que trabaja día a día para superar tus expectativas. Queremos acompañarte en tus celebraciones, en tus tardes de café y en esos momentos donde un postre es el abrazo que necesitas.
-        </p>
-        
-        <div class="flex flex-col sm:flex-row gap-6 justify-center">
-            <a href="/tienda" class="bg-[#F1849A] text-white px-10 py-4 font-semibold tracking-wider hover:bg-stone-900 transition-colors duration-300">
-                VER CATÁLOGO
-            </a>
-            <a href="https://api.whatsapp.com/send?phone=573105079439" target="_blank" rel="noopener" class="bg-transparent border border-stone-800 text-[#343E2C] px-10 py-4 font-semibold tracking-wider hover:bg-stone-100 transition-colors duration-300">
-                HABLAR CON NOSOTROS
-            </a>
+    <!-- Garantías / Why Trust Us -->
+    <section class="scroll-reveal py-20 md:py-32">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 md:mb-20">
+                <span class="text-xs tracking-[0.3em] text-[#F1849A] uppercase font-bold mb-4 block">Calidad garantizada</span>
+                <h2 class="text-3xl md:text-5xl font-light text-[#31470b] mb-6">
+                    ¿Por qué <span class="font-serif italic font-medium text-[#e07389]">confiar</span> en nosotros?
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="group flex flex-col items-center text-center p-8 rounded-2xl hover:bg-stone-50 transition-all duration-500">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-emerald-600">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-3">Ingredientes Naturales</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed">
+                        Sin conservantes, sin aditivos artificiales. Solo ingredientes puros seleccionados cuidadosamente para cada receta.
+                    </p>
+                </div>
+
+                <div class="group flex flex-col items-center text-center p-8 rounded-2xl hover:bg-stone-50 transition-all duration-500">
+                    <div class="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-amber-600">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-3">Frescos a Pedido</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed">
+                        Cada pastel se prepara exclusivamente para ti con 3 días de anticipación, garantizando máxima frescura y calidad.
+                    </p>
+                </div>
+
+                <div class="group flex flex-col items-center text-center p-8 rounded-2xl hover:bg-stone-50 transition-all duration-500">
+                    <div class="w-16 h-16 rounded-2xl bg-rose-50 flex items-center justify-center mb-6 group-hover:scale-110 transition-all duration-500">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-8 h-8 text-rose-600">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.633 10.25c.806 0 1.533-.446 2.031-1.08a9.041 9.041 0 012.861-2.4c.723-.384 1.35-.956 1.653-1.715a4.498 4.498 0 00.322-1.672V2.75a.75.75 0 01.75-.75 2.25 2.25 0 012.25 2.25c0 1.152-.26 2.243-.723 3.218-.266.558.107 1.282.725 1.282m0 0h3.126c1.026 0 1.945.694 2.054 1.715.045.422.068.85.068 1.285a11.95 11.95 0 01-2.649 7.521c-.388.482-.987.729-1.605.729H13.48c-.483 0-.964-.078-1.423-.23l-3.114-1.04a4.501 4.501 0 00-1.423-.23H5.904m10.598-9.75H14.25M5.904 18.5c.083.205.173.405.27.602.197.4-.078.898-.523.898h-.908c-.889 0-1.713-.518-1.972-1.368a12 12 0 01-.521-3.507c0-1.553.295-3.036.831-4.398C3.387 9.953 4.167 9.5 5 9.5h1.053c.472 0 .745.556.5.96a8.958 8.958 0 00-1.302 4.665c0 1.194.232 2.333.654 3.375z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-semibold text-[#31470b] mb-3">Preparación Artesanal</h3>
+                    <p class="text-[#31470b]/60 font-light text-sm leading-relaxed">
+                        Hecho a mano, con dedicación y amor. Cada pastel es una obra única elaborada con técnicas tradicionales de repostería.
+                    </p>
+                </div>
+            </div>
         </div>
     </section>
+
+    <!-- CTA Final -->
+    <section class="scroll-reveal bg-white py-20 md:py-28 border-t border-stone-100">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <span class="text-xs tracking-[0.3em] text-[#F1849A] uppercase font-bold mb-4 block">Hablemos</span>
+            <h2 class="text-3xl md:text-5xl font-light text-[#31470b] mb-6 leading-tight">
+                Tu Confianza, <span class="font-serif italic font-medium text-[#e07389]">Nuestro Compromiso</span>
+            </h2>
+            <p class="text-[#31470b]/60 font-light leading-relaxed mb-10 max-w-xl mx-auto">
+                Detrás de Madre hay un equipo apasionado por la gastronomía saludable. Queremos acompañarte en tus celebraciones, en tus tardes de café y en esos momentos donde un postre es el abrazo que necesitas.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="/tienda" class="group inline-flex items-center gap-2 bg-[#31470b] text-white px-10 py-4 font-semibold tracking-wider rounded-xl hover:bg-[#3d5a12] hover:shadow-xl hover:shadow-[#31470b]/30 hover:-translate-y-0.5 transition-all duration-300">
+                    VER CATÁLOGO
+                    <svg fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </a>
+                <a href="https://api.whatsapp.com/send?phone=573105079439" target="_blank" rel="noopener" class="group inline-flex items-center gap-2 border-2 border-[#31470b] text-[#31470b] px-10 py-4 font-semibold tracking-wider rounded-xl hover:bg-[#31470b] hover:text-white transition-all duration-300">
+                    HABLAR CON NOSOTROS
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .parallax-bg {
+            transform: translateY(0);
+            will-change: transform;
+        }
+
+        @media (min-width: 768px) {
+            .parallax-bg {
+                animation: parallax-move 20s ease-in-out infinite alternate;
+            }
+        }
+
+        @keyframes parallax-move {
+            0% { transform: scale(1.05) translateY(0); }
+            100% { transform: scale(1.15) translateY(-3%); }
+        }
+
+        .animate-scroll-dot {
+            animation: scrollDot 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollDot {
+            0% { transform: translateY(0); opacity: 0.6; }
+            50% { transform: translateY(12px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 0.6; }
+        }
+
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+        }
+
+        .scroll-reveal.reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+
+    <script>
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => revealObserver.observe(el));
+    </script>
 
 </Layout>
