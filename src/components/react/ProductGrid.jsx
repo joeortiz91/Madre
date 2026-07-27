@@ -60,7 +60,6 @@ function ProductCard({ product, index }) {
         setIsPopoverOpen(false);
     };
 
-    const badgeLines = product.lines.filter(l => DIETARY_LINES.includes(l));
 
     return (
         <div
@@ -87,21 +86,6 @@ function ProductCard({ product, index }) {
                         Ver producto
                     </span>
                 </a>
-
-                {badgeLines.length > 0 && (
-                    <div className="absolute top-3 left-3 flex flex-col gap-1.5">
-                        {badgeLines.map(l => {
-                            const style = LINE_STYLES[l];
-                            const Icon = style?.icon;
-                            return (
-                                <span key={l} className={`${style?.bg || 'bg-stone-200'} ${style?.text || 'text-stone-700'} text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider font-semibold flex items-center gap-1 shadow-sm`}>
-                                    {Icon && <Icon size={10} strokeWidth={2.5} />}
-                                    {l}
-                                </span>
-                            );
-                        })}
-                    </div>
-                )}
 
                 <button
                     onClick={(e) => { e.preventDefault(); e.stopPropagation(); setIsPopoverOpen(!isPopoverOpen); }}

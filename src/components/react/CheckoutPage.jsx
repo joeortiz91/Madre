@@ -54,6 +54,7 @@ export default function CheckoutPage() {
                                 ⚠️ Aviso Importante
                             </p>
                             <p className="text-sm mt-1">(Realiza tus pedidos con 3 días de anticipación)</p>
+                            <p className="text-xs mt-2 leading-relaxed">Alerta alimentaria: Nuestros productos pueden contener macadamia, almendras, pistachos y otros frutos secos que pueden causar reacciones alérgicas.</p>
                         </div>
                         
                         <button className="w-full bg-stone-900 text-white py-5 rounded-lg font-bold tracking-widest uppercase hover:bg-[#F1849A] transition shadow-lg shadow-stone-900/10">
